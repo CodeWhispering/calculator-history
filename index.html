@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Calculadora com histórico persistente, suporte a teclado e parser seguro sem eval." />
+    <meta name="theme-color" content="#16161a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Calculadora com Histórico</title>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="calculator" aria-label="Calculadora">
+        <header class="brand">
+          <span class="brand__dot" aria-hidden="true"></span>
+          <span class="brand__name">CALC/H</span>
+          <span class="brand__hint">Use o teclado ⌨</span>
+        </header>
+
+        <div class="display" data-state="idle">
+          <div class="display__expression" id="expression" aria-label="Expressão atual"></div>
+          <output class="display__result" id="result" aria-live="polite">0</output>
+          <p class="display__error" id="error" role="alert"></p>
+        </div>
+
+        <div class="keypad" id="keypad">
+          <button class="key key--fn" data-action="clear" title="Limpar (Esc)">C</button>
+          <button class="key key--fn" data-action="backspace" title="Apagar (Backspace)" aria-label="Apagar último caractere">⌫</button>
+          <button class="key key--fn" data-input="%" title="Porcentagem">%</button>
+          <button class="key key--op" data-input="/" aria-label="Dividir">÷</button>
+
+          <button class="key" data-input="7">7</button>
+          <button class="key" data-input="8">8</button>
+          <button class="key" data-input="9">9</button>
+          <button class="key key--op" data-input="*" aria-label="Multiplicar">×</button>
+
+          <button class="key" data-input="4">4</button>
+          <button class="key" data-input="5">5</button>
+          <button class="key" data-input="6">6</button>
+          <button class="key key--op" data-input="-" aria-label="Subtrair">−</button>
+
+          <button class="key" data-input="1">1</button>
+          <button class="key" data-input="2">2</button>
+          <button class="key" data-input="3">3</button>
+          <button class="key key--op" data-input="+" aria-label="Somar">+</button>
+
+          <button class="key key--fn" data-input="(" aria-label="Abrir parêntese">(</button>
+          <button class="key" data-input="0">0</button>
+          <button class="key" data-input="." aria-label="Vírgula decimal">,</button>
+          <button class="key key--fn" data-input=")" aria-label="Fechar parêntese">)</button>
+
+          <button class="key key--equals" data-action="equals" title="Calcular (Enter)">=</button>
+        </div>
+      </section>
+
+      <aside class="history" aria-labelledby="history-title">
+        <header class="history__header">
+          <div>
+            <h2 id="history-title">Histórico</h2>
+            <p class="history__count" id="history-count">0 cálculos</p>
+          </div>
+          <button class="history__clear" id="history-clear" type="button" disabled>Limpar</button>
+        </header>
+
+        <ol class="history__list" id="history-list"></ol>
+
+        <div class="history__empty" id="history-empty">
+          <p class="history__empty-title">Nenhum cálculo ainda</p>
+          <p>Os resultados aparecem aqui e ficam salvos neste navegador. Clique em um item para reutilizar o resultado.</p>
+        </div>
+      </aside>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
