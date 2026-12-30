@@ -4,7 +4,7 @@
   "description": "Calculadora com histórico persistente, suporte a teclado e parser seguro sem eval.",
   "type": "module",
   "private": true,
-  "author": "NullVulp",
+  "author": "CodeWhispering",
   "license": "MIT",
   "scripts": {
     "dev": "vite",

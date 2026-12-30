@@ -2,7 +2,7 @@
 
 # Calculadora com Histórico
 
-[![Testes](https://github.com/NullVulp/calculator-history/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/calculator-history/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/calculator-history/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/calculator-history/actions/workflows/testes.yml)
 
 Calculadora web com **parser próprio** (sem `eval`), prévia do resultado em tempo real, suporte completo ao teclado e **histórico persistente** no navegador.
 
@@ -83,7 +83,7 @@ A lógica fica em módulos puros, sem acesso ao DOM, e por isso é testável sem
 Requisitos: **Node.js 20+** e npm.
 
 ```bash
-git clone https://github.com/NullVulp/calculator-history.git
+git clone https://github.com/CodeWhispering/calculator-history.git
 cd calculator-history
 npm install
 ```
